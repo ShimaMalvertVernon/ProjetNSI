@@ -1,0 +1,13 @@
+let Cartes = ["1 de Coeur", "2 de Coeur", "3 de Coeur", "4 de Coeur", "5 de Coeur","6 de Coeur",
+    "7 de Coeur", "8 de Coeur", "9 de Coeur", "10 de Coeur", "Valet de Coeur","Cavalier de Coeur",
+    "Dame de Coeur", "Roi de Coeur",
+    "1 de Carreau", "2 de Carreau", "3 de Carreau", "4 de Carreau", "5 de Carreau",
+    "6 de Carreau", "7 de Carreau", "8 de Carreau", "9 de Carreau", "10 de Carreau",
+    "Valet de Carreau","Cavalier de Carreau", "Dame de Carreau", "Roi de Carreau",
+    "1 de Trèfle", "2 de Trèfle", "3 de Trèfle", "4 de Trèfle", "5 de Trèfle", "6 de Trèfle",
+    "7 de Trèfle", "8 de Trèfle", "9 de Trèfle", "10 de Trèfle", "Valet de Trèfle",
+    "Cavalier de Trèfle", "Dame de Trèfle", "Roi de Trèfle",
+    "1 de Pique", "2 de Pique", "3 de Pique", "4 de Pique","5 de Pique", "6 de Pique",
+    "7 de Pique", "8 de Pique", "9 de Pique","10 de Pique", "Valet de Pique",
+    "Cavalier de Pique", "Dame de Pique", "Roi de Pique"];
+
