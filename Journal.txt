@@ -2,7 +2,7 @@
 
 Réflexions sur les choix de jeux:
     - jeu de tarot
-    - jeu de parcours (/!\ pas un plateformer)
+    - jeu de parcours de la souris (/!\ pas un plateformer)
 
 Décision de la manière dont sera regrouper les fichiers afin de faciliter l'accès à chacun des membres
 

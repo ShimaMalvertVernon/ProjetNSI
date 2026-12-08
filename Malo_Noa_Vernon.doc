@@ -1,3 +1,12 @@
 # Cahier des charges :
 
-- Programmation Orientée Objet
+Le projet sera un jeu de tarot.
+
+Fonctions à faire:
+    - Créer un jeu de carte de 78 cartes dont 21 atouts et une excuse
+        Programmation orientée objet pour créer chaque carte
+        Files de cartes
+    - une fonction pour couper le jeu à chaque nouvelle partie
+    - interface HTML qui relie les fonctions python avec le javascript grâce à flask
+        
+
