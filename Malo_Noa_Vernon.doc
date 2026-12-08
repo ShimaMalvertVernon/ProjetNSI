@@ -6,7 +6,52 @@ Fonctions à faire:
     - Créer un jeu de carte de 78 cartes dont 21 atouts et une excuse
         Programmation orientée objet pour créer chaque carte
         Files de cartes
+    - la distribution se fait trois par trois 
+    - distribution du chien (6 cartes)
     - une fonction pour couper le jeu à chaque nouvelle partie
+        Le paquet est couper en deux pour mettre la partie du dessus en dessous et vice-versa
+    - annoncer une prise 
+        Le preneur doit pouvoir récupérer le chien, le modifier et le garder comme un pli  
+    - jouer à tour de rôle
+    - pouvoir choisir sa carte à jouer
+    - garder les plis gagnés en mémoire 
+    - mise en commun des plis gagnés par la défense
+    - la partie s'arrête quand les joueurs n'ont plus de cartes
+    - compteur de points
+    - valeur des têtes et des bouts
+    - quota à respecter pour gagner
     - interface HTML qui relie les fonctions python avec le javascript grâce à flask
-        
+       - par des évenements javascript, on récupère les fonctions python 
+    - pouvoir relancer une partie depuis le HTML
+    - création de bots car ce sera un jeu solo
+    - jouer à trois ou quatre
+    - scan des cartes pour les afficher
+    - menu avec:
+        lancer une partie
+        règles du jeu
+        stats(si bonus)
+    - CSS
+
+Règles du jeu à créer:
+    - être obligé de jouer la couleur demandée si le joueur en a
+    - la carte la plus grande (ou atout le plus grand) gagne le pli 
+    - le fait de couper avec un atout si le joueur n'a plus la couleur demandée
+    - un atout plus grand est demandé si un atout est déja joué dans le pli
+    - l'excuse ne doit pas pouvoir être récupérer par le gagnant du pli
+        Si le joueur qui la pose a déjà remporté un pli (ou la defense si il en fait parti), il donne une carte sans valeur au gagnant(si c'est le camp adverse)
+        Sinon il attent d'avoir des cartes
+        Si le gagnant du pli fait parti du même camp, rien ne se passe
+
+Bonus:
+    - jouer à cinq
+    - multi-joueur(impossible)(en fait faites pas gaffe a cette idée) 
+    - statistiques
+    - varier les prises(garde/sans/contre)
+    - poignées/misères/petit au bout
+    - effets sonores
+
+
+
+    
+    
 
