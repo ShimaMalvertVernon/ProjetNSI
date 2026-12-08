@@ -12,7 +12,7 @@ Réflexions sur les choix de jeux:
     Décision final sur le choix du jeu -> tarot français
 
     Mise en forme des premiers fichiers et du cahier des charges :
-    Noa : tape le cahier des charges
+    Noa : rédaction du cahier des charges qui est normalement fini 
     Vernon : début de classes python, et commentaires des différents fichiers
     Malo : début du fichier javascript en identifiant les différentes cartes + réalisation du squelette de l'HTML
 
