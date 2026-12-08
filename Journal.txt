@@ -9,4 +9,6 @@ Décision de la manière dont sera regrouper les fichiers afin de faciliter l'ac
 ## 08/12/2026
 
 Décision final sur le choix du jeu, soit le tarot
-On le réaliserai sur le web, à l'aide de python, flask, html, css
+
+Mise en forme des premiers fichiers et du cahier des charges
+
