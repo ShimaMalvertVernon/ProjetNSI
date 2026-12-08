@@ -1,3 +1,12 @@
+"""fichier python qui contiendra la majorité des classes
+    décider de quelles cartes sont en jeu et appliquer les règles"""
+## /!\ éviter de diverger les règles entre du python et du javascript, on fera l'essentiel en python
+
+# importer les méthodes et fonctions du app.py
+from app import *
+
+
+
 class Pile:
     """classe qui regroupe les méthodes permettant la mise en marche d'une pile"""
     def __init__(self):
@@ -18,5 +27,23 @@ class Pile:
         return self.contenu.pop()
 
 
+class carte:
+    """classe qui regroupe les méthodes regroupe nom, couleur, valeur et identifiant des 78 cartes"""
+    def __init__(self):
+        ...
 
+class player:
+    """classe qui regroupe les méthodes permettant de representer la main du joueur"""
+    def __init__(self):
+        ...
+
+class paquet:
+    """classe qui regroupe les méthodes permettant de construire, mélanger, couper, distribuer le paquet"""
+    def __init__(self):
+        ...
+
+class Game:
+    """classe qui regroupe les méthodes permettant de mettre en place la partie en général et coordonne les actions"""
+    def __init__(self):
+        ...
 

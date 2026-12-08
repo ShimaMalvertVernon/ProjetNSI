@@ -1,3 +1,7 @@
+/*
+  fichier JavaScript qui permettra les interactions avec le navigateur
+*/
+
 let Cartes = [
     {nom : "1 de Coeur",couleur : "Coeur", points : 0.5, poids : 1, id : "Coeur1"},
     {nom : "2 de Coeur", couleur : "Coeur", points : 0.5, poids : 2, id : "Coeur2"},
