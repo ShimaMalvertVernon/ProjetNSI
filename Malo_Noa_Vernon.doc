@@ -1,57 +1,71 @@
-# Cahier des charges :
+Cahier des charges
 
-Le projet sera un jeu de tarot.
+1. Présentation du projet
+Le projet consiste à réaliser un jeu de tarot jouable sur interface web
 
-Fonctions à faire:
-    - Créer un jeu de carte de 78 cartes dont 21 atouts et une excuse
-        Programmation orientée objet pour créer chaque carte
-        Files de cartes
-    - la distribution se fait trois par trois 
-    - distribution du chien (6 cartes)
-    - une fonction pour couper le jeu à chaque nouvelle partie
-        Le paquet est couper en deux pour mettre la partie du dessus en dessous et vice-versa
-    - annoncer une prise 
-        Le preneur doit pouvoir récupérer le chien, le modifier et le garder comme un pli  
-    - jouer à tour de rôle
-    - pouvoir choisir sa carte à jouer
-    - garder les plis gagnés en mémoire 
-    - mise en commun des plis gagnés par la défense
-    - la partie s'arrête quand les joueurs n'ont plus de cartes
-    - compteur de points
-    - valeur des têtes et des bouts
-    - quota à respecter pour gagner
-    - interface HTML qui relie les fonctions python avec le javascript grâce à flask
-       - par des évenements javascript, on récupère les fonctions python 
-    - pouvoir relancer une partie depuis le HTML
-    - création de bots car ce sera un jeu solo
-    - jouer à trois ou quatre
-    - scan des cartes pour les afficher
-    - menu avec:
-        lancer une partie
-        règles du jeu
-        stats(si bonus)
-    - CSS
+2. Objectifs
+• Jouable à trois ou quatre avec des bots (bonus : sans bots)
+• Interface graphique accessible depuis un navigateur
+- Relier les fonctions Python et l'interface JavaScript grâce à Flask
 
-Règles du jeu à créer:
-    - être obligé de jouer la couleur demandée si le joueur en a
-    - la carte la plus grande (ou atout le plus grand) gagne le pli 
-    - le fait de couper avec un atout si le joueur n'a plus la couleur demandée
-    - un atout plus grand est demandé si un atout est déja joué dans le pli
-    - l'excuse ne doit pas pouvoir être récupérer par le gagnant du pli
-        Si le joueur qui la pose a déjà remporté un pli (ou la defense si il en fait parti), il donne une carte sans valeur au gagnant(si c'est le camp adverse)
-        Sinon il attent d'avoir des cartes
-        Si le gagnant du pli fait parti du même camp, rien ne se passe
+3. Fonctions à faire
+Gestion des cartes
+• Créer un jeu de 78 cartes composé de :
+• 21 atouts numérotés de 1 à 21
+• l'excuse
+• 56 cartes réparties en quatre couleurs
+• Utiliser la programmation orientée objet pour créer les cartes
+• Utiliser des piles/files pour gérer les cartes du jeu
+• Permettre l'affichage des cartes à l'écran
 
-Bonus:
-    - jouer à cinq
-    - multi-joueur(impossible)(en fait faites pas gaffe a cette idée) 
-    - statistiques
-    - varier les prises(garde/sans/contre)
-    - poignées/misères/petit au bout
-    - effets sonores
+Déroulement de la partie
+• Mélanger ou couper le jeu avant le début de chaque partie
+• Couper le paquet : la partie supérieure est placée sous la partie inférieure
+• Distribuer les cartes trois par trois
+• Distribuer six cartes au chien dans une partie à quatre joueurs
+• Permettre l'annonce d'une prise
+• Permettre au preneur de récupérer le chien, de le modifier avec ses cartes, puis de garder les cartes concernées comme pli selon les règles du jeu
+• Faire jouer les participants à tour de rôle
+• Permettre à chaque joueur de choisir la carte qu'il souhaite jouer
+• Mémoriser les plis gagnés
+• Réunir les plis gagnés par les joueurs de la défense
+• Arrêter la partie lorsque tous les joueurs n'ont plus de cartes
+• Permettre de relancer une partie depuis l'interface HTML
 
+Points et résultats
+• Mettre en place un compteur de points
+• Définir la valeur des cartes
+• les têtes
+• les bouts : 1, 21 et excuse
+• Définir le quota de points à atteindre pour remporter une donne
+• Afficher le résultat à la fin de la partie
 
+Interface
+• Réaliser une interface HTML
+• Relier les fonctions Python à l'interface JavaScript grâce à Flas.
+• Récupérer les fonctions Python lors des événements JavaScript
+• Créer des bots afin de permettre une partie en solo
+• Permettre de jouer à trois ou quatre joueurs
+• Réaliser la mise en forme de l'interface en CSS
+• Mettre en place un menu proposant
+• lancer une partie
+• consulter les règles du jeu
 
-    
-    
+4. Règles du jeu
+• Un joueur doit obligatoirement jouer la couleur demandée s'il possède une carte de cette couleur
+• Le pli est remporté par la carte la plus forte de la couleur demandée ou par l'atout le plus fort
+• Si un joueur ne possède plus la couleur demandée, il peut couper avec un atout
+• Lorsqu'un atout est déjà posé dans le pli, un atout supérieur doit être joué si le joueur en possède un
+• L'excuse ne peut pas être récupérée par le joueur qui remporte le pli
+• Si le joueur ayant posé l'excuse a déjà remporté un pli, ou fait partie de la défense ayant gagné des plis
+• il donne une carte sans valeur au camp adverse, si ce camp remporte le pli
+• il attend d'avoir remporté une carte avant de transmettre l'excuse
+• Si le gagnant du pli appartient au même camp que le joueur ayant posé l'excuse, aucun échange de carte n'est effectué
 
+5. Bonus
+• jouer à cinq joueurs
+• faire une partie multijoueur
+• Afficher statistiques
+• varier les types de prises : garde, sans ou contre
+• gérer les poignées, les misères et le petit au bout
+• ajouter des effets sonores

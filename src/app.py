@@ -2,7 +2,7 @@
     recevra les actions du navigateur, appelles les méthodes des classes et transmet l'état du jeu actuel"""
 
 # importer les méthodes et fonctions du main.py
-from main import *
+from jeu import *
 from flask import Flask, render_template, jsonify, request
 
 app = Flask(__name__)
