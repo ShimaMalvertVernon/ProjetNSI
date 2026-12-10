@@ -12,12 +12,14 @@ Réflexions sur les choix de jeux:
     Décision final sur le choix du jeu -> tarot français
 
     Mise en forme des premiers fichiers et du cahier des charges :
-    Noa : rédaction du cahier des charges qui est normalement fini 
-    Vernon : début de classes python, et commentaires des différents fichiers
-    Malo : début du fichier javascript en identifiant les différentes cartes + réalisation du squelette de l'HTML
+        Noa : rédaction du cahier des charges qui est normalement fini 
+        Vernon : début de classes python, et commentaires des différents fichiers
+        Malo : début du fichier javascript en identifiant les différentes cartes + réalisation du squelette de l'HTML
 
 ## 10/12/2026
 
+    changement : les cartes identifiées en javascript se feront en fait en python
+
     Noa s'occupe de créer la classe qui servira aux paquets de cartes
-    Malo s'occupe de créer le dictionnaire pour identifier chacunes des cartes du jeux et de la classe game
-    Vernon s'occupe d'écrire la classe Player
+    Malo s'occupe de créer le dictionnaire pour identifier chacunes des cartes du jeux et de la classe Game
+    Vernon s'occupe d'écrire la classe Player, et d'initialiser la classe Carte
