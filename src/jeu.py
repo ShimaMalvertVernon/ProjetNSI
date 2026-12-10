@@ -29,8 +29,13 @@ class Pile:
 
 class Carte:
     """classe qui regroupe les méthodes regroupe nom, couleur, valeur et identifiant des 78 cartes"""
-    def __init__(self):
-        ...
+    def __init__(self, n, c, pts, pds, id):
+        self.nom = n
+        self.couleur = c
+        self.points = pts
+        self.poids = pds
+        self.id = id
+        
 
 class Player:
     """classe qui regroupe les méthodes permettant de representer la main du joueur"""
@@ -156,6 +161,6 @@ cartes_donnees = [
 ]
 
 cartes = [
-    carte(c["nom"], c["couleur"], c["points"], c["poids"], c["id"])
+    Carte(c["nom"], c["couleur"], c["points"], c["poids"], c["id"])
     for c in cartes_donnees
 ]
