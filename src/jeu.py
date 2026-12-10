@@ -42,16 +42,10 @@ class Player:
 class Paquet:
     """classe qui regroupe les méthodes permettant de construire, mélanger, couper, distribuer le paquet"""
     def __init__(self):
-        self.paq = []
+        ...
 
-    def paquet(self):
-        for nbr, couleur in {1: 'Coeur', 2: 'Pique', 3: 'Trêfle', 4: 'Carreau'}.items():
-            for valeur, nom in {1: '1' , 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10', 11: 'Valet', 12: 'Cavalier', 13: 'Dame', 14: 'Roi'}.items():
-                self.paq.append(Carte(nom + ' de ' + couleur, couleur, valeur, valeur, nbr * valeur))
-        for k in range(21):
-            self.paq.append(Carte(str(k) + " d'atout", 'atout', k, 100 + k, 56 + k))
-        self.paq.append(Carte('Excuse', 'Excuse', 0, 0, 78))
-        return paquet
+class Game:
+    """classe qui regroupe les méthodes permettant de mettre en place la partie en général et coordonne les actions"""
+    def __init__(self):
+        ...
 
-paquet = Paquet()
-paquet.paquet()
