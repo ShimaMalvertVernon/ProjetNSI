@@ -17,4 +17,7 @@ Réflexions sur les choix de jeux:
     Malo : début du fichier javascript en identifiant les différentes cartes + réalisation du squelette de l'HTML
 
 ## 10/12/2026
-...
+
+    Noa s'occupe de créer la classe qui servira aux paquets de cartes
+    Malo s'occupe de créer le dictionnaire pour identifier chacunes des cartes du jeux et de la classe game
+    Vernon s'occupe d'écrire la classe Player
