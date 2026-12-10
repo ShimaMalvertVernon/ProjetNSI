@@ -10,9 +10,13 @@ app = Flask(__name__)
 # Route 1 : Affiche la page web au démarrage
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('main.html')
 
 @app.route('/nv_main') # route pour avoir un paquet visible dans le HTML
 def nv_main():
-    paquet = 'nom de la fonction python qui crée le paquet'
+    paquet = Paquet()
+    paquet.creer_paquet()
     return jsonify({'donnees': str(paquet)}) # réponse en langage compréhensible par le js, le paquet doit être une chaine de caractère
+
+if __name__ == '__main__':
+    app.run(debug=True)

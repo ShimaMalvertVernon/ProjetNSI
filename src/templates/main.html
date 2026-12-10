@@ -19,18 +19,18 @@
   </div>
 
   <div id="mode_de_jeu" class="bloc_jeu">
-    <button class="btn_deplacement" data-nav="3joueurs">Jouer à trois</button>
+    <button class="btn_deplacement" data-nav="debut_partie">Jouer à trois</button>
     <br>
     <button class="btn_deplacement" data-nav="4joueurs">Jouer à quatre</button>
     <br>
     <button class="btn_deplacement btn_retour" data-nav="menu">Retour au menu</button>
   </div>
 
-  <div id="début_partie" class="bloc_jeu">
+  <div id="debut_partie" class="bloc_jeu">
     <button class="btn_flask" id="paquet">Nouveau paquet</button>
     <br>
     <div id="affichage">_______</div>
   </div>
-
+  <script src="{{ url_for('static', filename='Javascript.js') }}"></script>
 </body>
 </html>
