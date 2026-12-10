@@ -44,9 +44,17 @@ class paquet:
 
 class Game:
     """classe qui regroupe les méthodes permettant de mettre en place la partie en général et coordonne les actions"""
-    def __init__(self):
-        ...
+    def __init__(self,nombre_joueurs):
+        self.nombre_joueurs = nombre_joueurs
+        self.paquet = paquet()
+        self.joueurs = [player() for _ in range(nombre_joueurs)]
+        self.atout = None 
+        self.pli = Pile()
+        self.score = [0] * nombre_joueurs
+        self.joueur_courant = 0 # index du joueur qui joue actuellement
+        self.phase = "distribution"
 
+    
 
 
 
@@ -132,6 +140,6 @@ cartes_donnees = [
 ]
 
 cartes = [
-    Carte(c["nom"], c["couleur"], c["points"], c["poids"], c["id"])
+    carte(c["nom"], c["couleur"], c["points"], c["poids"], c["id"])
     for c in cartes_donnees
 ]

@@ -23,7 +23,7 @@ function deplacement(bloc_jeu){ // fonction pour naviguer entre les blocs de jeu
   document.getElementById(bloc_jeu).style.display = 'block';
 };
 
-document.querySelectorAll('btn_deplacement').forEach(button => {
+document.querySelectorAll('.btn_deplacement').forEach(button => {
   button.addEventListener('click', () => {
     let cible = button.getAttribute('data-nav')
     deplacement(cible);
