@@ -36,8 +36,24 @@ class Carte:
 
 class Player:
     """classe qui regroupe les méthodes permettant de representer la main du joueur"""
-    def __init__(self):
-        ...
+    def __init__(self, n):
+        self.main = []
+        self.nom = n
+
+    def recevoir(self, carte):
+        self.main.append(carte)
+
+    def jouer(self, id):
+        for i, carte in enumerate(self.main):
+            if carte.id == id: #.id est une instance de la classe Carte
+                return self.main.pop(i)
+
+    ## autre méthode autre que enumerate
+    # def jouer(self, identifiant):
+    #     for i in range(len(self.main)):
+    #         if self.main[i].id == identifiant:
+    #             return self.main.pop(i)
+
 
 class Paquet:
     """classe qui regroupe les méthodes permettant de construire, mélanger, couper, distribuer le paquet"""
@@ -73,12 +89,12 @@ class Game:
     """classe qui regroupe les méthodes permettant de mettre en place la partie en général et coordonne les actions"""
     def __init__(self,nombre_joueurs):
         self.nombre_joueurs = nombre_joueurs
-        self.paquet = paquet()
-        self.joueurs = [player() for _ in range(nombre_joueurs)]
+        self.paquet = Paquet()
+        self.joueurs = [Player(f"Joueur {i + 1}") for i in range(nombre_joueurs)]
         self.atout = None 
         self.pli = Pile()
         self.score = [0] * nombre_joueurs
-        self.joueur_courant = 0 # index du joueur qui joue actuellement
+        self.joueur_actif = 0 # index du joueur qui joue actuellement
         self.phase = "distribution"
 
     
