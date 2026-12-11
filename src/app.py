@@ -12,11 +12,11 @@ app = Flask(__name__)
 def index():
     return render_template('main.html')
 
-@app.route('/nv_main') # route pour avoir un paquet visible dans le HTML
+@app.route('/nv_main', methods=['POST']) # route pour avoir un paquet visible dans le HTML
 def nv_main():
     paquet = Paquet()
     paquet.creer_paquet()
-    return jsonify({'donnees': str(paquet)}) # réponse en langage compréhensible par le js, le paquet doit être une chaine de caractère
+    return jsonify({'donnees': [carte.nom for carte in paquet.paq]}) # réponse en langage compréhensible par le js
 
 if __name__ == '__main__':
     app.run(debug=True)

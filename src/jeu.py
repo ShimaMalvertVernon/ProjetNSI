@@ -66,15 +66,15 @@ class Paquet:
         for nbr, couleur in {1: 'Coeur', 2: 'Pique', 3: 'Trêfle', 4: 'Carreau'}.items():
             # si la carte est une couleur on fait une itération pour définir sa valeur et sa couleur avec les autres attributs
             for valeur, nom in {1: '1' , 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10', 11: 'Valet', 12: 'Cavalier', 13: 'Dame', 14: 'Roi'}.items():
-                self.paq.append(Carte(nom + ' de ' + couleur, couleur, max(0.5, valeur - 9.5), valeur, nbr * 14 - 14 + valeur))
+                self.paq.append(Carte(" " + nom + ' de ' + couleur, couleur, max(0.5, valeur - 9.5), valeur, nbr * 14 - 14 + valeur))
         for k in range(1, 22):
             # si c'est un atout, sa couleur est 'atout', sa valeur est comme une carte classique (sauf les bouts) mais leur poids change 
             if k == 1 or k == 21:
-                self.paq.append(Carte(str(k) + " d'atout", 'atout', 4.5, 100 + k, 56 + k))
+                self.paq.append(Carte(" " + str(k) + " d'atout", 'atout', 4.5, 100 + k, 56 + k))
             else:
                 self.paq.append(Carte(str(k) + " d'atout", 'atout', 0.5, 100 + k, 56 + k))
         # l'excuse est une carte unique donc définit sans itération
-        self.paq.append(Carte('Excuse', 'Excuse', 4.5, 0, 78))
+        self.paq.append(Carte(' Excuse', 'Excuse', 4.5, 0, 78))
         return self.paq
 
     def affiche(self):

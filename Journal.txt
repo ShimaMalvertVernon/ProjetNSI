@@ -16,10 +16,19 @@ Réflexions sur les choix de jeux:
         Vernon : début de classes python, et commentaires des différents fichiers
         Malo : début du fichier javascript en identifiant les différentes cartes + réalisation du squelette de l'HTML
 
+## 09/12/2026
+
+    Noa: Début du flask pour relier les fonctions python à la page HTML mais rien de tester et rien ne fonctionne car les fonctions ne sont pas encore créées.
+         Fonctions Javascript pour naviguer en temps réel dans la page HTML
+
 ## 10/12/2026
 
     changement : les cartes identifiées en javascript se feront en fait en python
 
-    Noa s'occupe de créer la classe qui servira aux paquets de cartes
+    Noa s'occupe de créer la classe qui servira aux paquets de cartes et corrections de bugs liés au flask
     Malo s'occupe de créer le dictionnaire pour identifier chacunes des cartes du jeux et de la classe Game
     Vernon s'occupe d'écrire la classe Player, et d'initialiser la classe Carte
+
+## 11/12/2026
+
+    Il est désormais possible d'afficher le paquet de carte entier directement dans la page HTML avec quelques boutons dynamiques de navigation
