@@ -32,3 +32,9 @@ Réflexions sur les choix de jeux:
 ## 11/12/2026
 
     Il est désormais possible d'afficher le paquet de carte entier directement dans la page HTML avec quelques boutons dynamiques de navigation
+
+## 12/12/2026
+
+    Vernon : 
+        Création des méthodes 'nouvelle_donne', 'distribuer', tout deux dans la classe Game
+        Puis de la méthode 'couper' dans la classe Paquet
