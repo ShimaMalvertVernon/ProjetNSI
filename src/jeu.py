@@ -26,12 +26,12 @@ class Pile:
 
 class Carte:
     """classe qui regroupe les méthodes regroupe nom, couleur, valeur et identifiant des 78 cartes"""
-    def __init__(self, n, c, v, p, i, b):
+    def __init__(self, n, c, v, p, id, b):
         self.nom = n
         self.couleur = c
         self.valeur = v
         self.poids = p
-        self.identifiant = i
+        self.identifiant = id
         self.bout = b
 
 class Player:
@@ -43,10 +43,11 @@ class Player:
     def recevoir(self, carte):
         self.main.append(carte)
 
-    def jouer(self, id):
+    def jouer(self, identifiant):
         for i, carte in enumerate(self.main):
-            if carte.id == id: #.id est une instance de la classe Carte
+            if carte.identifiant == identifiant: #.identifiant est une instance de la classe Carte
                 return self.main.pop(i)
+        raise ValueError
 
     ## autre méthode autre que enumerate
     # def jouer(self, identifiant):
