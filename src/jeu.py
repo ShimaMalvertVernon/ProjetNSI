@@ -1,8 +1,7 @@
 """fichier python qui contiendra la majorité des classes
     décider de quelles cartes sont en jeu et appliquer les règles"""
 ## /!\ éviter de diverger les règles entre du python et du javascript, on fera l'essentiel en python
-
-# importer les méthodes et fonctions du app.py
+import random
 
 
 
@@ -27,12 +26,13 @@ class Pile:
 
 class Carte:
     """classe qui regroupe les méthodes regroupe nom, couleur, valeur et identifiant des 78 cartes"""
-    def __init__(self, n, c, v, p, i):
+    def __init__(self, n, c, v, p, i, b):
         self.nom = n
         self.couleur = c
         self.valeur = v
         self.poids = p
         self.identifiant = i
+        self.bout = b
 
 class Player:
     """classe qui regroupe les méthodes permettant de representer la main du joueur"""
@@ -66,24 +66,28 @@ class Paquet:
         for nbr, couleur in {1: 'Coeur', 2: 'Pique', 3: 'Trêfle', 4: 'Carreau'}.items():
             # si la carte est une couleur on fait une itération pour définir sa valeur et sa couleur avec les autres attributs
             for valeur, nom in {1: '1' , 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10', 11: 'Valet', 12: 'Cavalier', 13: 'Dame', 14: 'Roi'}.items():
-                self.paq.append(Carte(" " + nom + ' de ' + couleur, couleur, max(0.5, valeur - 9.5), valeur, nbr * 14 - 14 + valeur))
+                self.paq.append(Carte(" " + nom + ' de ' + couleur, couleur, max(0.5, valeur - 9.5), valeur, nbr * 14 - 14 + valeur, False))
         for k in range(1, 22):
             # si c'est un atout, sa couleur est 'atout', sa valeur est comme une carte classique (sauf les bouts) mais leur poids change 
             if k == 1 or k == 21:
-                self.paq.append(Carte(" " + str(k) + " d'atout", 'atout', 4.5, 100 + k, 56 + k))
+                self.paq.append(Carte(" " + str(k) + " d'atout", 'atout', 4.5, 100 + k, 56 + k, True))
             else:
-                self.paq.append(Carte(str(k) + " d'atout", 'atout', 0.5, 100 + k, 56 + k))
+                self.paq.append(Carte(str(k) + " d'atout", 'atout', 0.5, 100 + k, 56 + k, False))
         # l'excuse est une carte unique donc définit sans itération
-        self.paq.append(Carte(' Excuse', 'Excuse', 4.5, 0, 78))
+        self.paq.append(Carte(' Excuse', 'Excuse', 4.5, 0, 78, True))
         return self.paq
+
+    def melange(self):
+        random.shuffle(self.paq)
 
     def affiche(self):
         # fonction simplement pour tester le tableau
-        [print(carte.nom, carte.couleur, carte.valeur, carte.poids, carte.identifiant) for carte in self.paq]
+        [print(carte.nom, carte.couleur, carte.valeur, carte.poids, carte.identifiant, carte.bout) for carte in self.paq]
 
-"""paquet = Paquet()
+paquet = Paquet()
 paquet.creer_paquet()
-paquet.affiche()"""
+paquet.melange()
+paquet.affiche()
 
 class Game:
     """classe qui regroupe les méthodes permettant de mettre en place la partie en général et coordonne les actions"""
@@ -182,7 +186,7 @@ cartes_donnees = [
     {"nom": "Excuse", "couleur": "Excuse", "points": 4.5, "poids": 0, "id": "Excuse"},
 ]
 
-cartes = [
+"""cartes = [
     Carte(c["nom"], c["couleur"], c["points"], c["poids"], c["id"])
     for c in cartes_donnees
-]
+]"""
