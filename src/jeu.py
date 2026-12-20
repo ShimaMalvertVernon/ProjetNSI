@@ -108,7 +108,7 @@ class Game:
     CHIEN = 6
     DONNE = 3
     def __init__(self, nombre_joueurs):
-        pioche = Pile()
+        self.pioche = Pile()
         self.paquet = Paquet()
         self.paquet.creer_paquet()
         self.paquet.melange()
