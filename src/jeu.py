@@ -83,7 +83,7 @@ class Paquet:
         random.shuffle(self.paq)
 
     def couper(self):
-        coupe = random.randint(10, len(self.paq) - 10)
+        coupe = random.randint(3, len(self.paq) - 3)
         self.paq = self.paq[coupe:] + self.paq[:coupe]
 
     def affiche(self):
