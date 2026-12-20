@@ -41,9 +41,11 @@ class Player:
         self.nom = n
 
     def recevoir(self, carte):
+        """méthode qui ajoute une carte à la main d'un joueur"""
         self.main.append(carte)
 
     def jouer(self, identifiant):
+        """méthode qui parcours la main du joueur à la carte correspondant à l'id"""
         for i, carte in enumerate(self.main):
             if carte.identifiant == identifiant: #.identifiant est une instance de la classe Carte
                 return self.main.pop(i)
@@ -80,14 +82,19 @@ class Paquet:
         return self.paq
 
     def melange(self):
+        """utilise la méthode shuffle() du module random pour mélanger le paquet de cartes"""
         random.shuffle(self.paq)
 
     def couper(self):
+        """méthode qui sélectionne aléatoirement une valeur entre 3 et 75 pour couper le paquet et le retourner"""
         coupe = random.randint(3, len(self.paq) - 3)
-        self.paq = self.paq[coupe:] + self.paq[:coupe]
+        self.paq = self.paq[coupe:] + self.paq[:coupe] 
+        #ici, on récupère les cartes à partir de l'indice de la coupe 
+        # jusqu'à la fin du paquet puis on additionne à sa suite la partie inférieur à l'indice du paquet
+        # le ":" est l'indicateur de sélection
 
     def affiche(self):
-        # fonction simplement pour tester le tableau
+        """méthodes simplement pour tester le tableau"""
         [print(carte.nom, carte.couleur, carte.valeur, carte.poids, carte.identifiant, carte.bout) for carte in self.paq]
 
 paquet = Paquet()
@@ -101,6 +108,7 @@ class Game:
     CHIEN = 6
     DONNE = 3
     def __init__(self, nombre_joueurs):
+        pioche = Pile()
         self.paquet = Paquet()
         self.paquet.creer_paquet()
         self.paquet.melange()
@@ -116,23 +124,27 @@ class Game:
         self.joueur_actif = 0 # index du joueur qui joue actuellement
         self.phase = "distribution"
 
-    def distribuer(self):
-        pioche = Pile()
+    def distribuer(self, distribueur=0): #0 correspondra au joueur 1
+        """méthode qui permet la distribution des cartes en fonction des mains de chaques joueurs"""
         for carte in self.paquet.paq: # 
-            pioche.empiler(carte)
+            self.pioche.empiler(carte)
         self.paquet.paq.clear() 
 
-        self.chien = [pioche.depiler() for _ in range(self.CHIEN)]
+        self.chien = [self.pioche.depiler() for _ in range(self.CHIEN)]
         tour = 0
-        while not pioche.est_vide():
+        while not self.pioche.est_vide():
             joueur = self.joueurs[tour % self.nombre_joueurs]
             for _ in range(self.DONNE):
-                joueur.recevoir(pioche.depiler())
+                joueur.recevoir(self.pioche.depiler())
             tour += 1
         self.phase = "Enchère"
 
     def nouvelle_donne(self):
         ...#une fonction pour récupérer les cartes à chaque fin de manches
+        cartes = self.rassembler()
+        if len(cartes) != 78:
+            raise ValueError()
+        
         self.paquet.couper()
         self.distribuer()
 
