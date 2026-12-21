@@ -31,7 +31,8 @@ Réflexions sur les choix de jeux:
 
 ## 11/12/2026
 
-    Il est désormais possible d'afficher le paquet de carte entier directement dans la page HTML avec quelques boutons dynamiques de navigation
+    Noa :
+        Il est désormais possible d'afficher le paquet de carte entier directement dans la page HTML avec quelques boutons dynamiques de navigation
 
 ## 12/12/2026
 
@@ -52,3 +53,9 @@ Réflexions sur les choix de jeux:
         création de méthode :
             - main du joueur pour permettre renvoyer la main du joueur sous forme de dictionnaire, utilisable par le Flask (à vérifier)
             - carte au pli qui permettrait de rajouter une carte dans le pli sous forme d'une pile, et qui passe au joueur suivant
+
+## 21/12/2026
+
+    Noa : 
+        affichage du paquet du joueur dans le HTML
+        tri du paquet par l' identifiant des cartes avant de l'afficher
