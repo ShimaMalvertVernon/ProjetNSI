@@ -38,3 +38,17 @@ Réflexions sur les choix de jeux:
     Vernon : 
         Création des méthodes 'nouvelle_donne', 'distribuer', tout deux dans la classe Game
         Puis de la méthode 'couper' dans la classe Paquet
+
+## 17/12/2026 : 
+
+    Vernon : 
+        commenter chacunes des lignes dans le fichier jeu.py
+        finalisation de la méthode Game.nouvelle_donne()
+
+## 20/12/2026 : 
+
+    Vernon : 
+        correction de la méthode Game.rassembler_plis()
+        création de méthode :
+            - main du joueur pour permettre renvoyer la main du joueur sous forme de dictionnaire, utilisable par le Flask (à vérifier)
+            - carte au pli qui permettrait de rajouter une carte dans le pli sous forme d'une pile, et qui passe au joueur suivant

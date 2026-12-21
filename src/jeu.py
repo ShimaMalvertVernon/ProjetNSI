@@ -14,16 +14,19 @@ class Pile:
         """méthodes qui vérifie si la pile est vide"""
         return len(self.contenu) == 0
 
-    def empiler(self, v):
+    def empiler(self, carte):
         """méthode qui ajouter une carte en haut de pile"""
-        return self.contenu.append(v)
+        self.contenu.append(carte)
 
     def depiler(self):
         """méthode qui défausse la pile si elle n'est pas déjà vide"""
         if self.est_vide():
-            raise IndexError()
+            raise IndexError("rien à dépiler")
         return self.contenu.pop()
 
+    def taille(self):
+        """méthode qui renvoie la taille de la pile"""
+        return len(self.contenu)
 class Carte:
     """classe qui regroupe les méthodes regroupe nom, couleur, valeur et identifiant des 78 cartes"""
     def __init__(self, n, c, v, p, id, b):
@@ -49,7 +52,7 @@ class Player:
         for i, carte in enumerate(self.main):
             if carte.identifiant == identifiant: #.identifiant est une instance de la classe Carte
                 return self.main.pop(i)
-        raise ValueError
+        raise ValueError("dans la méthode player.jouer() - carte manquante dans la main")
 
     ## autre méthode autre que enumerate : 
     #
@@ -66,19 +69,20 @@ class Paquet:
         self.paq = []
 
     def creer_paquet(self):
+        self.paq.clear() # vide la paquet au cas où pour éviter les accumulations de cartes par erreurs
         # fonction qui remplie le tableau
         for nbr, couleur in {1: 'Coeur', 2: 'Pique', 3: 'Trèfle', 4: 'Carreau'}.items():
             # si la carte est une couleur on fait une itération pour définir sa valeur et sa couleur avec les autres attributs
             for valeur, nom in {1: '1' , 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9', 10: '10', 11: 'Valet', 12: 'Cavalier', 13: 'Dame', 14: 'Roi'}.items():
-                self.paq.append(Carte(" " + nom + ' de ' + couleur, couleur, max(0.5, valeur - 9.5), valeur, nbr * 14 - 14 + valeur, False))
+                self.paq.append(Carte(nom + ' de ' + couleur, couleur, max(0.5, valeur - 9.5), valeur, nbr * 14 - 14 + valeur, False))
         for k in range(1, 22):
             # si c'est un atout, sa couleur est 'atout', sa valeur est comme une carte classique (sauf les bouts) mais leur poids change 
             if k == 1 or k == 21:
-                self.paq.append(Carte(" " + str(k) + " d'atout", 'atout', 4.5, 100 + k, 56 + k, True))
+                self.paq.append(Carte(str(k) + " d'atout", 'atout', 4.5, 100 + k, 56 + k, True))
             else:
                 self.paq.append(Carte(str(k) + " d'atout", 'atout', 0.5, 100 + k, 56 + k, False))
         # l'excuse est une carte unique donc définit sans itération
-        self.paq.append(Carte(' Excuse', 'Excuse', 4.5, 0, 78, True))
+        self.paq.append(Carte('Excuse', 'Excuse', 4.5, 0, 78, True))
         return self.paq
 
     def melange(self):
@@ -87,6 +91,8 @@ class Paquet:
 
     def couper(self):
         """méthode qui sélectionne aléatoirement une valeur entre 3 et 75 pour couper le paquet et le retourner"""
+        if len(self.paq) != 78:
+            raise ValueError("méthode paquet.couper() - erreur sur le nombre de cartes dans le paquet")
         coupe = random.randint(3, len(self.paq) - 3)
         self.paq = self.paq[coupe:] + self.paq[:coupe] 
         #ici, on récupère les cartes à partir de l'indice de la coupe 
@@ -97,10 +103,12 @@ class Paquet:
         """méthodes simplement pour tester le tableau"""
         [print(carte.nom, carte.couleur, carte.valeur, carte.poids, carte.identifiant, carte.bout) for carte in self.paq]
 
-paquet = Paquet()
-paquet.creer_paquet()
-paquet.melange()
-paquet.affiche()
+
+def tester_paquet():
+    paquet = Paquet()
+    paquet.creer_paquet()
+    paquet.melange()
+    paquet.affiche()
 
 class Game:
     """classe qui regroupe les méthodes permettant de mettre en place la partie en général et coordonne les actions"""
@@ -113,19 +121,28 @@ class Game:
         self.paquet.creer_paquet()
         self.paquet.melange()
 
+        if nombre_joueurs not in (3, 4):
+            raise ValueError("Game.__init__() - nombre de joueurs incorrect")
         self.nombre_joueurs = nombre_joueurs
+
         self.joueurs = [Player(f"Joueur {i + 1}") for i in range(nombre_joueurs)]
+        self.distributeur = 0
 
         self.chien = []
         self.atout = None 
         self.pli = Pile()
+        self.carte_jouee = []
         
         self.score = [0] * nombre_joueurs
         self.joueur_actif = 0 # index du joueur qui joue actuellement
         self.phase = "distribution"
 
-    def distribuer(self, distribueur=0): #0 correspondra au joueur 1
+    def distribuer(self, distributeur=0): #0 correspondra au joueur 1
         """méthode qui permet la distribution des cartes en fonction des mains de chaques joueurs"""
+        if len(self.paquet.paq) != 78:
+            raise ValueError('dans la méthode game.distribuer() - erreur dans le nombre de cartes dans le paquet')
+        
+        self.pioche = Pile()
         for carte in self.paquet.paq: # 
             self.pioche.empiler(carte)
         self.paquet.paq.clear() 
@@ -133,20 +150,75 @@ class Game:
         self.chien = [self.pioche.depiler() for _ in range(self.CHIEN)]
         tour = 0
         while not self.pioche.est_vide():
-            joueur = self.joueurs[tour % self.nombre_joueurs]
+            joueur = self.joueurs[(distributeur + tour) % self.nombre_joueurs] # par exemple, si on en est au distributeur 3, alors sur les 4 joueurs, on en revient à l'indice 0, soit le premier joueur/distribueur 0
             for _ in range(self.DONNE):
                 joueur.recevoir(self.pioche.depiler())
             tour += 1
+
+        self.distributeur = self.joueur_actif = distributeur
         self.phase = "Enchère"
 
-    def nouvelle_donne(self):
-        ...#une fonction pour récupérer les cartes à chaque fin de manches
-        cartes = self.rassembler()
+    def rassembler_plis(self):
+        """méthode pour rassembler tous les plis des joueurs afin d'en refaire un paquet"""
+        cartes = []  #nouvelle liste qui contiendra toutes les cartes
+
+        for joueur in self.joueurs:
+            cartes.extend(joueur.main) #.extend() est une méthode de python qui permet de fusionner deux listes python à la suite. Avec append() on aurait imbriqué les listes
+        cartes.extend(self.chien)
+        cartes.extend(self.pli.contenu)
+        cartes.extend(self.carte_jouee)
+        cartes.extend(self.pioche.contenu)
+        cartes.extend(self.paquet.paq)
+
         if len(cartes) != 78:
-            raise ValueError()
+            raise ValueError('dans la méthode rassembler_plis() - erreur dans le nombre de cartes dans le paquet')
+
+        identifiant = [carte.identifiant for carte in cartes]
+        if len(set(identifiant)) != 78: #.set() sert à supprimer les doublons, un peu comme "DISTINCT" en SQL
+            raise ValueError('dans la méthode rassembler_plis() - nombre de cartes non respectées')
+
+        # on retire toutes les cartes chacunes des variables une fois la fusion établit
+        for joueur in self.joueurs:
+            joueur.main.clear()
+        self.chien.clear()
+        self.pli.contenu.clear()
+        self.carte_jouee.clear()
+        self.pioche.contenu.clear()
+        self.paquet.paq.clear()
+
         
+        return cartes
+
+    def nouvelle_donne(self):
+        """méthode pour refaire une donne au cours d'une même session de jeu"""
+        self.paquet.paq = self.rassembler_plis()
         self.paquet.couper()
-        self.distribuer()
+        distributeur = (self.distributeur + 1) % self.nombre_joueurs
+        self.distribuer(distributeur)
+
+
+    def main_du_joueur(self, numero):
+        if not 1 <= numero <= self.nombre_joueurs:
+            raise ValueError('dans la méthode Game.main_du_joueur() - erreur dans le nombre de joueurs')
+        joueur = self.joueurs[numero - 1]
+        return [vars(carte) for carte in joueur.main] # vars() une méthode pour renvoyer le dictionnaire, utile pour la conversion d'un objet pour le jsonify de Flask (à vérifier)
+        # /!\ Noa regarde
+
+
+    def carte_au_pli(self, num, identifiant):
+        """méthode pour mettre telle carte dans le plis actuel"""
+        if not 1 <= num <= self.nombre_joueurs:
+            raise ValueError('méthode Game.carte_au_pli() - erreur sur le nombre de joueur')
+        i = num - 1
+        if i != self.joueur_actif:
+            raise ValueError('méthpde Game.carte_au_pli() - erreur dans le tour du joueur')
+        elif self.pli.taille() >= self.nombre_joueurs:
+            raise ValueError('méthode Game.carte_au_pli() - pli déjà au complet')
+
+        carte = self.joueurs[i].jouer(identifiant)
+        self.pli.empiler(carte)
+        self.joueur_actif = (self.joueur_actif + 1) % self.nombre_joueurs
+
 
 
 """cartes = [
