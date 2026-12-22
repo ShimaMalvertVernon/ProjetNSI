@@ -1,34 +1,40 @@
-"""fichier python qui contiendra la majorité des classes
-    décider de quelles cartes sont en jeu et appliquer les règles"""
-## /!\ éviter de diverger les règles entre du python et du javascript, on fera l'essentiel en python
+"""fichier python qui gère la majorité du fonctionnement du jeu
+    Les règles sont principalement gérées en python"""
+## /!\ éviter de diverger le python au javascript
 import random
 
 
 
 class Pile:
-    """classe qui regroupe les méthodes permettant la mise en marche d'une pile"""
+    """Classe qui représente une pile de carte
+        Fonctionnement selon le LIFO
+        Utilisée pour la pioche et les plis"""
+    
     def __init__(self):
+        """Chaque nouvelle pile commence avec une nouvelle liste"""
         self.contenu = []
 
     def est_vide(self):
-        """méthodes qui vérifie si la pile est vide"""
+        """Renvoie True si la pile ne contient aucune cartes"""
         return len(self.contenu) == 0
 
     def empiler(self, carte):
-        """méthode qui ajouter une carte en haut de pile"""
+        """Ajoute une carte en haut de pile"""
         self.contenu.append(carte)
+        # append() ajoute l'élément en fin de liste
 
     def depiler(self):
-        """méthode qui défausse la pile si elle n'est pas déjà vide"""
+        """Défausse la pile si elle n'est pas déjà vide et renvoie sa valeur"""
         if self.est_vide():
-            raise IndexError("rien à dépiler")
+            raise IndexError("Erreur avec la méthode Pile.depiler() - rien à dépiler")
         return self.contenu.pop()
+        # pop() retire le dernier élément d'une liste et la renvoie
 
     def taille(self):
-        """méthode qui renvoie la taille de la pile"""
+        """Renvoie la taille, soit le nombre de cartes, de la pile"""
         return len(self.contenu)
 class Carte:
-    """classe qui regroupe les méthodes regroupe nom, couleur, valeur et identifiant des 78 cartes"""
+    """classe qui représente et identifie chacunes des 78 cartes de tarot"""
     def __init__(self, nom, couleur, valeur, poids, identifiant, bout):
         self.nom = nom
         self.couleur = couleur
@@ -38,29 +44,40 @@ class Carte:
         self.bout = bout
 
 class Player:
-    """classe qui regroupe les méthodes permettant de representer la main du joueur"""
+    """classe qui représente un joueur et sa main
+        méthodes pour recevoir, trier et jouer ses cartes"""
+    
     def __init__(self, n):
         self.main = []
         self.nom = n
 
     def recevoir(self, carte):
-        """méthode qui ajoute une carte à la main d'un joueur"""
+        """Ajoute une nouvelle carte à sa main"""
         self.main.append(carte)
 
     def trier(self):
-            for i in range(1, len(self.main)):
-                val = self.main[i]
-                j = i - 1
-                while j >= 0 and self.main[j].identifiant > val.identifiant:
-                    self.main[j + 1] = self.main[j]
-                    j -= 1
-                self.main[j + 1] = val
+        """Trie les cartes de la main selon les identifiants correspondants
+            tri par insertion"""
+        for i in range(1, len(self.main)):
+            val = self.main[i]
+            #carte à repositionner
+            j = i - 1
+            #comparaison avec la carte précedente
+            while j >= 0 and self.main[j].identifiant > val.identifiant:
+            # Tant que l'on a pas atteint le début de la liste et que la carte précédente possède une id. supérieur 
+                self.main[j + 1] = self.main[j]
+                # on décale la carte d'une place vers la droite de la liste
+                j -= 1
+                # on recule pour comparer la carte encore précédente
+            self.main[j + 1] = val
 
     def jouer(self, identifiant):
-        """méthode qui parcours la main du joueur à la carte correspondant à l'id"""
+        """Retire une carte de la main si l'identifiant correspond"""
         for i, carte in enumerate(self.main):
-            if carte.identifiant == identifiant: #.identifiant est une instance de la classe Carte
+        # Via enumerate() on obtient la position de la carte et la carte elle même
+            if carte.identifiant == identifiant:
                 return self.main.pop(i)
+                #On retire la carte en position i et on la joue
         raise ValueError("dans la méthode player.jouer() - carte manquante dans la main")
 
     ## autre méthode autre que enumerate : 
@@ -72,7 +89,7 @@ class Player:
 
 
 class Paquet:
-    """classe qui regroupe les méthodes permettant de construire, mélanger, couper, distribuer le paquet"""
+    """classe qui gère le paquet de carte et permet autant de créer, mélanger, couper, et d'afficher le paquet"""
     def __init__(self):
         # initialisation d'un tableau vide dans lequel on va définir le paquet avec des objet de la classe Carte
         self.paq = []
@@ -99,7 +116,7 @@ class Paquet:
         random.shuffle(self.paq)
 
     def couper(self):
-        """méthode qui sélectionne aléatoirement une valeur entre 3 et 75 pour couper le paquet et le retourner"""
+        """Coupe le paquet à un indice aléatoire entre 3 et 75"""
         if len(self.paq) != 78:
             raise ValueError("méthode paquet.couper() - erreur sur le nombre de cartes dans le paquet")
         coupe = random.randint(3, len(self.paq) - 3)
@@ -113,17 +130,18 @@ class Paquet:
         [print(carte.nom, carte.couleur, carte.valeur, carte.poids, carte.identifiant, carte.bout) for carte in self.paq]
 
 
-def tester_paquet():
-    paquet = Paquet()
-    paquet.creer_paquet()
-    paquet.melange()
-    paquet.affiche()
+
+paquet = Paquet()
+paquet.creer_paquet()
+paquet.melange()
+paquet.affiche()
+
 
 class Game:
-    """classe qui regroupe les méthodes permettant de mettre en place la partie en général et coordonne les actions"""
-    # deux variables 'constantes' (CHIEN à modifier si on fais à 5 joueurs)
+    """classe qui permet de mettre en place la partie en général et coordonne les actions"""
     CHIEN = 6
     DONNE = 3
+    # deux variables 'constantes' (CHIEN à modifier si on fais à 5 joueurs)
     def __init__(self, nombre_joueurs):
         self.pioche = Pile()
         self.paquet = Paquet()
@@ -131,6 +149,7 @@ class Game:
         self.paquet.melange()
 
         if nombre_joueurs not in (3, 4):
+        #vérifie le nb de joueurs autorisés
             raise ValueError("Game.__init__() - nombre de joueurs incorrect")
         self.nombre_joueurs = nombre_joueurs
 
@@ -147,20 +166,26 @@ class Game:
         self.phase = "distribution"
 
     def distribuer(self, distributeur=0): #0 correspondra au joueur 1
-        """méthode qui permet la distribution des cartes en fonction des mains de chaques joueurs"""
+        """Distribue les cartes entre les différents joueurs créé et créé le chien
+            distribution commençant par le joueur suivant le distributeur
+            trois cartes par joueurs + une carte au chien par rotations"""
+        
         if len(self.paquet.paq) != 78:
             raise ValueError('dans la méthode game.distribuer() - erreur dans le nombre de cartes dans le paquet')
-        if not 0 <= distributeur <= self.nombre_joueurs:
+        
+        if not 0 <= distributeur < self.nombre_joueurs:
             raise ValueError("dans la méthode game.distribuer() - erreur avec l'index du distributeur actuel")
+        
         self.pioche = Pile()
-        for carte in self.paquet.paq: # 
+        for carte in self.paquet.paq:
             self.pioche.empiler(carte)
         self.paquet.paq.clear() 
 
         self.chien = [self.pioche.depiler() for _ in range(self.CHIEN)]
         tour = 1
         while not self.pioche.est_vide():
-            joueur = self.joueurs[(distributeur + tour) % self.nombre_joueurs] # par exemple, si on en est au distributeur 3, alors sur les 4 joueurs, on en revient à l'indice 0, soit le premier joueur/distribueur 0
+            joueur = self.joueurs[(distributeur + tour) % self.nombre_joueurs]
+            # permet de sélectionner le bon joueur qui doit distribuer
             for _ in range(self.DONNE):
                 joueur.recevoir(self.pioche.depiler())
             tour += 1
@@ -169,7 +194,8 @@ class Game:
         self.phase = "Enchère"
 
     def rassembler_plis(self):
-        """méthode pour rassembler tous les plis des joueurs afin d'en refaire un paquet"""
+        """Rassemble toutes les cartes de la partie
+            vérifie qu'il n'y a pas d'erreurs dans les cartes"""
         cartes = []  #nouvelle liste qui contiendra toutes les cartes
 
         for joueur in self.joueurs:
@@ -200,7 +226,8 @@ class Game:
         return cartes
 
     def nouvelle_donne(self):
-        """méthode pour refaire une donne au cours d'une même session de jeu"""
+        """Prépare une nouvelle donne pour procédé dans une seule et même session
+            Rassemble > coupe > distribue à nouveau"""
         self.paquet.paq = self.rassembler_plis()
         self.paquet.couper()
         distributeur = (self.distributeur + 1) % self.nombre_joueurs
@@ -208,15 +235,17 @@ class Game:
 
 
     def main_du_joueur(self, numero):
+        """Renvoie les cartes possédées par le joueur"""
         if not 1 <= numero <= self.nombre_joueurs:
+        # /!\ les numéros de joueurs commencent à 1 mais les indices commencent à 0
             raise ValueError('dans la méthode Game.main_du_joueur() - erreur dans le nombre de joueurs')
         joueur = self.joueurs[numero - 1]
-        return [carte for carte in joueur.main] # vars() une méthode pour renvoyer le dictionnaire, utile pour la conversion d'un objet pour le jsonify de Flask (à vérifier)
-        # /!\ Noa regarde
+        return [vars(carte) for carte in joueur.main]
+        # vars() une méthode pour renvoyer le dictionnaire, utile pour la conversion d'un objet pour le jsonify de Flask
 
 
     def carte_au_pli(self, num, identifiant):
-        """méthode pour mettre telle carte dans le plis actuel"""
+        """Permet à un joueur de déposer une carte dans le pli actuel"""
         if not 1 <= num <= self.nombre_joueurs:
             raise ValueError('méthode Game.carte_au_pli() - erreur sur le nombre de joueur')
         i = num - 1
