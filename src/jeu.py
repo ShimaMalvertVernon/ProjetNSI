@@ -47,6 +47,15 @@ class Player:
         """méthode qui ajoute une carte à la main d'un joueur"""
         self.main.append(carte)
 
+    def trier(self):
+            for i in range(1, len(self.main)):
+                val = self.main[i]
+                j = i - 1
+                while j >= 0 and self.main[j].identifiant > val.identifiant:
+                    self.main[j + 1] = self.main[j]
+                    j -= 1
+                self.main[j + 1] = val
+
     def jouer(self, identifiant):
         """méthode qui parcours la main du joueur à la carte correspondant à l'id"""
         for i, carte in enumerate(self.main):
@@ -149,7 +158,7 @@ class Game:
         self.paquet.paq.clear() 
 
         self.chien = [self.pioche.depiler() for _ in range(self.CHIEN)]
-        tour = 0
+        tour = 1
         while not self.pioche.est_vide():
             joueur = self.joueurs[(distributeur + tour) % self.nombre_joueurs] # par exemple, si on en est au distributeur 3, alors sur les 4 joueurs, on en revient à l'indice 0, soit le premier joueur/distribueur 0
             for _ in range(self.DONNE):
@@ -202,7 +211,7 @@ class Game:
         if not 1 <= numero <= self.nombre_joueurs:
             raise ValueError('dans la méthode Game.main_du_joueur() - erreur dans le nombre de joueurs')
         joueur = self.joueurs[numero - 1]
-        return [vars(carte) for carte in joueur.main] # vars() une méthode pour renvoyer le dictionnaire, utile pour la conversion d'un objet pour le jsonify de Flask (à vérifier)
+        return [carte for carte in joueur.main] # vars() une méthode pour renvoyer le dictionnaire, utile pour la conversion d'un objet pour le jsonify de Flask (à vérifier)
         # /!\ Noa regarde
 
 
