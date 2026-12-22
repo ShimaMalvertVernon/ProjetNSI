@@ -29,13 +29,13 @@ class Pile:
         return len(self.contenu)
 class Carte:
     """classe qui regroupe les méthodes regroupe nom, couleur, valeur et identifiant des 78 cartes"""
-    def __init__(self, n, c, v, p, id, b):
-        self.nom = n
-        self.couleur = c
-        self.valeur = v
-        self.poids = p
-        self.identifiant = id
-        self.bout = b
+    def __init__(self, nom, couleur, valeur, poids, identifiant, bout):
+        self.nom = nom
+        self.couleur = couleur
+        self.valeur = valeur
+        self.poids = poids
+        self.identifiant = identifiant
+        self.bout = bout
 
 class Player:
     """classe qui regroupe les méthodes permettant de representer la main du joueur"""
@@ -131,7 +131,7 @@ class Game:
         self.chien = []
         self.atout = None 
         self.pli = Pile()
-        self.carte_jouee = []
+        self.carte_jouees = []
         
         self.score = [0] * nombre_joueurs
         self.joueur_actif = 0 # index du joueur qui joue actuellement
@@ -141,7 +141,8 @@ class Game:
         """méthode qui permet la distribution des cartes en fonction des mains de chaques joueurs"""
         if len(self.paquet.paq) != 78:
             raise ValueError('dans la méthode game.distribuer() - erreur dans le nombre de cartes dans le paquet')
-        
+        if not 0 <= distributeur <= self.nombre_joueurs:
+            raise ValueError("dans la méthode game.distribuer() - erreur avec l'index du distributeur actuel")
         self.pioche = Pile()
         for carte in self.paquet.paq: # 
             self.pioche.empiler(carte)
@@ -166,15 +167,15 @@ class Game:
             cartes.extend(joueur.main) #.extend() est une méthode de python qui permet de fusionner deux listes python à la suite. Avec append() on aurait imbriqué les listes
         cartes.extend(self.chien)
         cartes.extend(self.pli.contenu)
-        cartes.extend(self.carte_jouee)
+        cartes.extend(self.carte_jouees)
         cartes.extend(self.pioche.contenu)
         cartes.extend(self.paquet.paq)
 
         if len(cartes) != 78:
             raise ValueError('dans la méthode rassembler_plis() - erreur dans le nombre de cartes dans le paquet')
 
-        identifiant = [carte.identifiant for carte in cartes]
-        if len(set(identifiant)) != 78: #.set() sert à supprimer les doublons, un peu comme "DISTINCT" en SQL
+        identifiants = [carte.identifiant for carte in cartes]
+        if len(set(identifiants)) != 78: #.set() sert à supprimer les doublons, un peu comme "DISTINCT" en SQL
             raise ValueError('dans la méthode rassembler_plis() - nombre de cartes non respectées')
 
         # on retire toutes les cartes chacunes des variables une fois la fusion établit
@@ -182,7 +183,7 @@ class Game:
             joueur.main.clear()
         self.chien.clear()
         self.pli.contenu.clear()
-        self.carte_jouee.clear()
+        self.carte_jouees.clear()
         self.pioche.contenu.clear()
         self.paquet.paq.clear()
 
