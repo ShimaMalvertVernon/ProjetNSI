@@ -64,3 +64,5 @@ Réflexions sur les choix de jeux:
     
     Noa :
         J'ai fait l'atroce fonction qui autorise une carte dans un pli ou pas (cas par cas)
+        J'ai commencé à dynamiser les cartes avec le flask et le js mais rien ne fonctionne et ce n'est pas terminé
+        Je finirais quand les fonctions python seront prêtes

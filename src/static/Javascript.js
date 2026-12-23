@@ -2,20 +2,51 @@
   fichier JavaScript qui permettra les interactions avec le navigateur
 */
 
+let affichage = document.getElementById('affichage');
 
 // acces a son paquet de carte quand un nouveau tour est lancé
 document.getElementById('paquet').addEventListener('click', () => { //on récupère l'id auquel on doit ajouter une route flask
   fetch('/nv_main', {method: 'POST'}) // nv_main est le nom qu'on donne a la route, POST signifie qu'on envoie une demande
   .then(response => response.json()) // on attend la réponse en json (traduction du python que js peut comprendre)
-  .then(data => {
-    console.log("Voici le paquet:", data.donnees); // simple test optionnel pour savoir ce qu'il se passe dans la console
-    document.getElementById('affichage').innerText = 'paquet: ' + data.donnees; // on affiche les cartes dans un emplacement donné par le HTML (aucun asset pour l'instant, seulement du texte)
+  .then(data => { // quand on a obtenu la réponse, on l'utilise
+    affichage.innerHTML = ''; // on efface l'ancien contenu du bloc affichage
+    data.donnees.forEach((nom, index) => { // pour chaque valeur de la liste on donne la fonction suivante
+      let btn = document.createElement('button'); // on crée un bouton
+      btn.type = 'button'; // on donne un type bouton au bouton
+      btn.className = 'btn_carte'; // on donne une classe au bouton
+      btn.textContent = nom; // on donne un nom au bouton
+      btn.dataset.index = index // on attribut un entier à chaque bouton pour le récupérer plus facilement
+      affichage.appendChild(btn); // on range le bouton dans le bloc affichage
+    });
+
   })
   .catch(error => { // si jamais il y a une erreur dans la communication, on empêche le code de tout faire planter
     console.error('erreur de communication :', error);
   });
 });
+/*
+// dynamisme des cartes pour pouvoir les jouer dans les plis
+affichage.addEventListener('click', (event) => {
+  let btn = event.target.closest('.btn_carte'); // avec cette syntaxe, on récupère le bouton cliqué car il est attribué au bloc affichage
+  if (!btn) return; // un click hors d'un bouton ne lance pas de requête fetch
+  let numCarte = Number(btn.dataset.index); // on récupère le numéro attribué au bouton pour reconnaitre la carte en python
 
+  fetch('/carte_a_jouer', {  // on renvoie une requête
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ index: indexCarte })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (!data.coup_valide) return; // si le coup n'est pas valide, on ne fais rien
+    let plateau = document.getElementById('plateau')
+    plateau.innerText = btn;
+  })
+  .catch(error => {
+    console.log('erreur de communication :', error);
+  });
+});
+*/
 function deplacement(bloc_jeu){ // fonction pour naviguer entre les blocs de jeu
   document.querySelectorAll('.bloc_jeu').forEach(bloc => {
     bloc.style.display = 'none';

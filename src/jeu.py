@@ -130,12 +130,12 @@ class Paquet:
         [print(carte.nom, carte.couleur, carte.valeur, carte.poids, carte.identifiant, carte.bout) for carte in self.paq]
 
 
-
+"""
 paquet = Paquet()
 paquet.creer_paquet()
 paquet.melange()
 paquet.affiche()
-
+"""
 
 class Game:
     """classe qui permet de mettre en place la partie en général et coordonne les actions"""
