@@ -59,3 +59,8 @@ Réflexions sur les choix de jeux:
     Noa : 
         affichage du paquet du joueur dans le HTML
         tri du paquet par l' identifiant des cartes avant de l'afficher
+
+## 23/12/2026
+    
+    Noa :
+        J'ai fait l'atroce fonction qui autorise une carte dans un pli ou pas (cas par cas)

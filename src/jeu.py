@@ -222,7 +222,6 @@ class Game:
         self.pioche.contenu.clear()
         self.paquet.paq.clear()
 
-        
         return cartes
 
     def nouvelle_donne(self):
@@ -233,15 +232,53 @@ class Game:
         distributeur = (self.distributeur + 1) % self.nombre_joueurs
         self.distribuer(distributeur)
 
+    def carte_valide(self, i, couleur, carte_jouee, meilleur_carte):
+        """ Ctte fonction répertorie toutes les règles pour pouvoir poser une carte.
+            On revoie True si la carte est acceptée dans le pli et False sinon"""
+        # si le joueur n'a pas la carte
+        if carte_jouee not in self.joueur[i].main:
+            return False
+        
+        # si le joueur est le premier à poser une carte
+        if couleur is None:
+            return True
+        
+        # si le joueur pose l'excuse
+        elif carte_jouee.couleur == 'Excuse':
+            return True
+        
+        # si il n'y a que l'excuse dans le pli
+        elif couleur == 'Excuse':
+            return True
+        
+        # si le joueur ne joue pas la couleur demandée alors qu'il l'a dans son jeu
+        elif carte_jouee.couleur != couleur and any(c.couleur == couleur for c in self.joueurs[i].main): # any pour se traduire par: "Pour toute carte de telle sorte dans telle liste:"
+            return False
+        
+        # si le joueur joue une carte d'une couleur différente de celle demandée mais qu'il ne l'a pas dans son jeu
+        elif carte_jouee.couleur != couleur:
+            #si c'est un atout
+            if carte_jouee.couleur == 'atout' and not any(c.couleur == couleur for c in self.joueurs[i].main):
+                # si il y a déja un atout, l'atout posé doit être plus grand
+                # (on se sert donc de l'identifiant car il est raccord avec la puissance des atouts et les cartes de couleurs ont toutes un identifiant plus bas)
+                if meilleur_carte is not None and meilleur_carte.identifiant < carte_jouee.identifiant:
+                    return True
+                # si l'identifiant est plus grand alors qu'on joue un atout c'est que l'atout est plus fort
+                elif meilleur_carte is not None and any(c.couleur == 'atout' and c.identifiant > meilleur_carte.identifiant for c in self.joueurs[i].main):
+                    return False
+                # si le joueur n'a aucun atout plus grand, il pisse
+                else:
+                    return True
+            # si ce n'est pas un atout alors que le joueur en a dans son jeu
+            elif carte_jouee.couleur != couleur and carte_jouee.couleur != 'atout' and any(c.couleur == 'atout' for c in self.joueurs[i].main):
+                return False
+            # si le joueur n'a pas d'atouts
+            elif carte_jouee.couleur != couleur and carte_jouee.couleur != 'atout' and not any(c.couleur == 'atout' for c in self.joueurs[i].main):
+                return True
+            
+        # si on passe toutes ces contraintes c'est normalement bon
+        return True
 
-    def main_du_joueur(self, numero):
-        """Renvoie les cartes possédées par le joueur"""
-        if not 1 <= numero <= self.nombre_joueurs:
-        # /!\ les numéros de joueurs commencent à 1 mais les indices commencent à 0
-            raise ValueError('dans la méthode Game.main_du_joueur() - erreur dans le nombre de joueurs')
-        joueur = self.joueurs[numero - 1]
-        return [vars(carte) for carte in joueur.main]
-        # vars() une méthode pour renvoyer le dictionnaire, utile pour la conversion d'un objet pour le jsonify de Flask
 
 
     def carte_au_pli(self, num, identifiant):
@@ -257,10 +294,3 @@ class Game:
         carte = self.joueurs[i].jouer(identifiant)
         self.pli.empiler(carte)
         self.joueur_actif = (self.joueur_actif + 1) % self.nombre_joueurs
-
-
-
-"""cartes = [
-    Carte(c["nom"], c["couleur"], c["points"], c["poids"], c["id"])
-    for c in cartes_donnees
-]"""
