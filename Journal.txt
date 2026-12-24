@@ -64,7 +64,12 @@ Réflexions sur les choix de jeux:
     
     Noa :
         J'ai fait l'atroce fonction qui autorise une carte dans un pli ou pas (cas par cas)
+        J'ai commencé à dynamiser les cartes avec le flask et le js mais rien ne fonctionne et ce n'est pas terminé
+        Je finirais quand les fonctions python seront prêtes
+
 
     Vernon : 
         correction de la méthode Game.carte_au_pli() par rapport à la nouvelle méthode Game.carte_valide()
+        Création d'une méthode de fin de pli
+        Quelques légères corrections au niveau des noms de variables et de vérifications avant de procéder
         
