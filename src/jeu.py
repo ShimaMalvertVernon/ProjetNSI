@@ -48,9 +48,9 @@ class Player:
     """classe qui représente un joueur et sa main
         méthodes pour recevoir, trier et jouer ses cartes"""
     
-    def __init__(self, n):
+    def __init__(self, nom):
         self.main = []
-        self.nom = n
+        self.nom = nom
 
     def recevoir(self, carte):
         """Ajoute une nouvelle carte à sa main"""
@@ -359,7 +359,13 @@ class Game:
         self.joueur_actif = (self.joueur_actif + 1) % self.nombre_joueurs
         
         
-
+    def main_du_joueur(self, numero):
+        """Renvoie un dictionnaire traitable par le flask pour l'envoyer sous forme du javascript
+            notamment pour les boutons de cartes"""
+        if not 1 <= numero <= self.nombre_joueurs:
+            raise ValueError("numéro de joueur incorrect")
+        joueur = self.joueurs[numero - 1]
+        return [vars(carte) for carte in joueur.main]
 
     def fin_pli(self):
         """Détermine le gagnant du pli"""
@@ -381,7 +387,7 @@ class Game:
         gagnant = (joueur + position) % self.nombre_joueurs
 
         while not self.pli.est_vide():
-            self.plis_gagnes[gagnant].append(self.pli.depiler())
+            self.plis_gagne[gagnant].append(self.pli.depiler())
         self.joueur_actif = gagnant
         return gagnant
             
