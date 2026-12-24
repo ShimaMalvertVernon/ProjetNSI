@@ -72,4 +72,13 @@ Réflexions sur les choix de jeux:
         correction de la méthode Game.carte_au_pli() par rapport à la nouvelle méthode Game.carte_valide()
         Création d'une méthode de fin de pli
         Quelques légères corrections au niveau des noms de variables et de vérifications avant de procéder
+
+## 24/12/2026
+
+    Vernon :
+        correction apportée à la méthode carte_valide(), soit "l'atroce fonction qui autorise une carte dans un pli ou pas"
+        -> comparaison d'un booléen à un texte
+        création de méthode couleur() et meilleur_carte() afin d'alléger le code carte_valide(), qui vérifie respectivement la couleur principale du pli et la carte qui la remporte
+        finalité de la fonction carte_au_pli()
+        correction et finalitée apportée à ma fonctoin de fin_pli()
         

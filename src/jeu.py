@@ -123,11 +123,12 @@ class Paquet:
         [print(carte.nom, carte.couleur, carte.valeur, carte.poids, carte.identifiant, carte.bout) for carte in self.paq]
 
 
-
-paquet = Paquet()
-paquet.creer_paquet()
-paquet.melange()
-paquet.affiche()
+if __name__ == "__main__":
+# ...
+    paquet = Paquet()
+    paquet.creer_paquet()
+    paquet.melange()
+    paquet.affiche()
 
 
 class Game:
@@ -152,7 +153,7 @@ class Game:
         self.chien = []
         self.atout = None 
         self.pli = Pile()
-        self.carte_jouees = [[] for _ in range(nombre_joueurs)]
+        self.pli_gagne = [[] for _ in range(nombre_joueurs)] #liste de liste de chaques joueurs
         
         self.score = [0] * nombre_joueurs
         self.joueur_actif = 0 # index du joueur qui joue actuellement
@@ -201,7 +202,8 @@ class Game:
             cartes.extend(joueur.main) #.extend() est une méthode de python qui permet de fusionner deux listes python à la suite. Avec append() on aurait imbriqué les listes
         cartes.extend(self.chien)
         cartes.extend(self.pli.contenu)
-        cartes.extend(self.carte_jouees)
+        for plis in self.pli_gagne:
+            cartes.extend(plis)
         cartes.extend(self.pioche.contenu)
         cartes.extend(self.paquet.paq)
 
@@ -217,7 +219,8 @@ class Game:
             joueur.main.clear()
         self.chien.clear()
         self.pli.contenu.clear()
-        self.carte_jouees.clear()
+        for plis in self.pli_gagne:
+            plis.clear()
         self.pioche.contenu.clear()
         self.paquet.paq.clear()
 
@@ -231,52 +234,102 @@ class Game:
         distributeur = (self.distributeur + 1) % self.nombre_joueurs
         self.distribuer(distributeur)
 
-    def carte_valide(self, i, couleur, carte_jouees, meilleur_carte):
-        """Cette fonction répertorie toutes les règles pour pouvoir poser une carte.
-            On revoie True si la carte est acceptée dans le pli et False sinon"""
-        # si le joueur n'a pas la carte
-        if carte_jouees not in self.joueurs[i].main:
-            return False
+    # def carte_valide(self, i, couleur, carte_jouees, meilleur_carte):
+    #     """Cette fonction répertorie toutes les règles pour pouvoir poser une carte.
+    #         On revoie True si la carte est acceptée dans le pli et False sinon"""
+    #     # si le joueur n'a pas la carte
+    #     if carte_jouees not in self.joueurs[i].main:
+    #         return False
         
-        # si le joueur est le premier à poser une carte
-        if couleur is None:
-            return True
+    #     # si le joueur est le premier à poser une carte
+    #     if couleur is None:
+    #         return True
         
-        # si le joueur pose l'excuse
-        elif carte_jouees.couleur == 'Excuse':
-            return True
+    #     # si le joueur pose l'excuse
+    #     elif carte_jouees.couleur == 'Excuse':
+    #         return True
         
-        # si il n'y a que l'excuse dans le pli
-        elif couleur == 'Excuse':
-            return True
+    #     # si il n'y a que l'excuse dans le pli
+    #     elif couleur == 'Excuse':
+    #         return True
         
-        # si le joueur ne joue pas la couleur demandée alors qu'il l'a dans son jeu
-        elif carte_jouees.couleur and any(c.couleur == couleur for c in self.joueurs[i].main) != couleur: # any pour se traduire par: "Pour toute carte de telle sorte dans telle liste:"
-            return False
+    #     # si le joueur ne joue pas la couleur demandée alors qu'il l'a dans son jeu
+    #     elif carte_jouees.couleur and any(c.couleur == couleur for c in self.joueurs[i].main) != couleur: # any pour se traduire par: "Pour toute carte de telle sorte dans telle liste:"
+    #         return False
         
-        # si le joueur joue une carte d'une couleur différente de celle demandée mais qu'il ne l'a pas dans son jeu
-        elif carte_jouees.couleur != couleur:
-            #si c'est un atout
-            if carte_jouees.couleur == 'atout' and not any(c.couleur == couleur for c in self.joueurs[i].main):
-                # si il y a déja un atout, l'atout posé doit être plus grand
-                # (on se sert donc de l'identifiant car il est raccord avec la puissance des atouts et les cartes de couleurs ont toutes un identifiant plus bas)
-                if meilleur_carte is not None and meilleur_carte.identifiant < carte_jouees.identifiant:
-                    return True
-                # si l'identifiant est plus grand alors qu'on joue un atout c'est que l'atout est plus fort
-                elif meilleur_carte is not None and any(c.couleur == 'atout' and c.identifiant > meilleur_carte.identifiant for c in self.joueurs[i].main):
-                    return False
-                # si le joueur n'a aucun atout plus grand, il pisse
-                else:
-                    return True
-            # si ce n'est pas un atout alors que le joueur en a dans son jeu
-            elif carte_jouees.couleur != couleur and carte_jouees.couleur != 'atout' and any(c.couleur == 'atout' for c in self.joueurs[i].main):
-                return False
-            # si le joueur n'a pas d'atouts
-            elif carte_jouees.couleur != couleur and carte_jouees.couleur != 'atout' and not any(c.couleur == 'atout' for c in self.joueurs[i].main):
-                return True
+    #     # si le joueur joue une carte d'une couleur différente de celle demandée mais qu'il ne l'a pas dans son jeu
+    #     elif carte_jouees.couleur != couleur:
+    #         #si c'est un atout
+    #         if carte_jouees.couleur == 'atout' and not any(c.couleur == couleur for c in self.joueurs[i].main):
+    #             # si il y a déja un atout, l'atout posé doit être plus grand
+    #             # (on se sert donc de l'identifiant car il est raccord avec la puissance des atouts et les cartes de couleurs ont toutes un identifiant plus bas)
+    #             if meilleur_carte is not None and meilleur_carte.identifiant < carte_jouees.identifiant:
+    #                 return True
+    #             # si l'identifiant est plus grand alors qu'on joue un atout c'est que l'atout est plus fort
+    #             elif meilleur_carte is not None and any(c.couleur == 'atout' and c.identifiant > meilleur_carte.identifiant for c in self.joueurs[i].main):
+    #                 return False
+    #             # si le joueur n'a aucun atout plus grand, il pisse
+    #             else:
+    #                 return True
+    #         # si ce n'est pas un atout alors que le joueur en a dans son jeu
+    #         elif carte_jouees.couleur != couleur and carte_jouees.couleur != 'atout' and any(c.couleur == 'atout' for c in self.joueurs[i].main):
+    #             return False
+    #         # si le joueur n'a pas d'atouts
+    #         elif carte_jouees.couleur != couleur and carte_jouees.couleur != 'atout' and not any(c.couleur == 'atout' for c in self.joueurs[i].main):
+    #             return True
             
-        # si on passe toutes ces contraintes c'est normalement bon
+    #     # si on passe toutes ces contraintes c'est normalement bon
+    #     return True
+
+    def carte_valide(self, index, carte):
+        """Noa je propose cette correction
+        un moment tu as "elif carte_jouees.couleur and any(c.couleur == couleur for c in self.joueurs[i].main) != couleur:"
+        mais ça compare un texte à un booléen et le résultat sera toujours "True"
+        du coup je me dis qu'il est plus facile de faire deux fonctions différentes qui vérifie la couleur mis en jeu puis une seconde pour l'atout et le tout appelé dans carte_valide
+        pardon pour le pavé
+        """
+        main = self.joueurs[index].main
+        couleur = self.couleur()
+        meilleur = self.meilleur_carte()
+
+        if carte not in main:
+            return False
+        if couleur is None or carte.couleur == 'Excuse':
+            return True
+        c = any(c.couleur == couleur for c  in main)
+        a = any(c.couleur == 'atout' for c in main)
+
+        if c:
+            if carte.couleur != couleur:
+                return False
+
+        elif a:
+            if carte.couleur != 'atout':
+                return False
+        else:
+            return True
+
+        if carte.couleur =='atout' and meilleur is not None and carte.identifiant < meilleur.identifiant:
+            if any(c.couleur == 'atout' and c.identifiant > meilleur.identifiant for c in main):
+                return False
         return True
+
+
+
+    def couleur(self):
+        for carte in self.pli.contenu:
+            if carte.couleur != "Excuse":
+                return carte.couleur
+        return None
+
+    def meilleur_carte(self):
+        meilleur = None
+        for carte in self.pli.contenu:
+            if carte.couleur == 'atout':
+                if meilleur is None or carte.identifiant > meilleur.identifiant:
+                    meilleur = carte
+        return meilleur
+
 
 
 
@@ -290,31 +343,45 @@ class Game:
         if i != self.joueur_actif:
             raise ValueError('méthpde Game.carte_au_pli() - erreur dans le tour du joueur')
         #vérifie que le pli n'est pas déjà au complet
-        elif self.pli.taille() >= self.nombre_joueurs:
+        if self.pli.taille() >= self.nombre_joueurs:
             raise ValueError('méthode Game.carte_au_pli() - pli déjà au complet')
 
         carte = None
         for c in self.joueurs[i].main:
             if c.identifiant == identifiant:
                 carte = c
+        if carte is None:
+            raise ValueError("erreur dans Game.carte_au_pli() - le joueur doit jouer une carte")
+        if not self.carte_valide(i, carte):
+            raise ValueError("erreur dans Game.carte_au_pli() - carte invalide à jouer")
+        self.joueurs[i].jouer(identifiant)
+        self.pli.empiler(carte)
+        self.joueur_actif = (self.joueur_actif + 1) % self.nombre_joueurs
+        
         
 
 
     def fin_pli(self):
         """Détermine le gagnant du pli"""
         if self.pli.taille() != self.nombre_joueurs:
-            raise ValueError("Pli incomplet")
+            raise ValueError("Game.fin_pli() - pli incomplet")
+        joueur = self.joueur_actif #correspond à celui qui a ouvert le pli puisque game.carte_au_pli() avance le joueur actif d'1
 
-        couleur = None
-        for carte in self.pli.contenu:
-            if carte.couleur != 'Excuse':
-                couleur=carte.couleur
-        if couleur is None:
-            raise ValueError('Aucune couleur')
-        Pjoueur = self.joueur_actif #le premier joueur
-        gagant = None
-        carte_gagnant= None
-        for x, carte in enumerate(self.pli.contenu):
-            if carte.couleur == "Excuse":
-                continue
+        carte_gagnante = self.meilleur_carte()
+        if carte_gagnante is None:
+        # si il n'y a pas d'atouts
+            couleur = self.couleur()
+            for carte in self.pli.contenu:
+                if carte.couleur == couleur:
+                    if carte_gagnante is None or carte.poids > carte_gagnante.poids:
+                    #selectionne la carte de la bonne couleur avec le pois le plus élevé
+                        carte_gagnante = carte
+
+        position = self.pli.contenu.index(carte_gagnante)
+        gagnant = (joueur + position) % self.nombre_joueurs
+
+        while not self.pli.est_vide():
+            self.plis_gagnes[gagnant].append(self.pli.depiler())
+        self.joueur_actif = gagnant
+        return gagnant
             
