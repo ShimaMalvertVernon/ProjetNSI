@@ -81,4 +81,11 @@ Réflexions sur les choix de jeux:
         création de méthode couleur() et meilleur_carte() afin d'alléger le code carte_valide(), qui vérifie respectivement la couleur principale du pli et la carte qui la remporte
         finalité de la fonction carte_au_pli()
         correction et finalitée apportée à ma fonctoin de fin_pli()
+
+## 25/12/2026
+
+    Vernon :
+        correction sur la méthode main_du_joueur() pour qu'elle renvoie un nouveau dictionnaire utilisable pour le flask
+        Début de CSS : 
+        Modifications dans le fichier html pour permettre de revenir au menu
         

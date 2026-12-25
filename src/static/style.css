@@ -1,3 +1,19 @@
 /*
   Fichier CSS qui permettra la présentation et la mise en forme de la page web du jeu
 */
+
+:root{
+  /*la règle root permet d'appliquer à défaut sur la racine de la page html
+  Les variables deviennent alors utilisable partout*/
+
+  --carte-largeur : 80px;
+  --carte-longueur : 130px;
+  --decalage-pli : 40px;
+  --decalage-main : 40px;
+
+}
+
+body {
+  margin:0;
+  background: #1b5e3a;
+}
