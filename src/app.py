@@ -26,7 +26,7 @@ def index():
 def nv_main():
     game.nouvelle_donne()
     joueur.trier()
-    return jsonify({'donnees': [carte.nom for carte in joueur.main]})
+    return jsonify({'donnees': game.main_du_joueur(1)})
 """
 # route pour jouer des cartes et rafraîchir le paquet
 @app.route('carte_a_jouer', methods=['POST'])

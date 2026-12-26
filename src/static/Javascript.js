@@ -10,12 +10,19 @@ document.getElementById('paquet').addEventListener('click', () => { //on récup�
   .then(response => response.json()) // on attend la réponse en json (traduction du python que js peut comprendre)
   .then(data => { // quand on a obtenu la réponse, on l'utilise
     affichage.innerHTML = ''; // on efface l'ancien contenu du bloc affichage
-    data.donnees.forEach((nom, index) => { // pour chaque valeur de la liste on donne la fonction suivante
+    data.donnees.forEach((carte) => { // pour chaque valeur de la liste on donne la fonction suivante
       let btn = document.createElement('button'); // on crée un bouton
       btn.type = 'button'; // on donne un type bouton au bouton
       btn.className = 'btn_carte'; // on donne une classe au bouton
-      btn.textContent = nom; // on donne un nom au bouton
-      btn.dataset.index = index // on attribut un entier à chaque bouton pour le récupérer plus facilement
+
+      // btn.textContent = carte.nom; // on donne un nom au bouton // déso je la retire pour l'instant
+      
+      btn.dataset.identifiant = carte.identifiant; // on attribut un entier à chaque bouton pour le récupérer plus facilement
+
+      let img = document.createElement('img');
+      img.src = '/static/cartes/' + carte.identifiant + '.png'
+      btn.appendChild(img)
+
       affichage.appendChild(btn); // on range le bouton dans le bloc affichage
     });
 
@@ -51,7 +58,7 @@ function deplacement(bloc_jeu){ // fonction pour naviguer entre les blocs de jeu
   document.querySelectorAll('.bloc_jeu').forEach(bloc => {
     bloc.style.display = 'none';
   });
-  document.getElementById(bloc_jeu).style.display = 'block';
+  document.getElementById(bloc_jeu).style.display = 'flex';
 };
 
 document.querySelectorAll('.btn_deplacement').forEach(button => {

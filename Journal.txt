@@ -86,6 +86,14 @@ Réflexions sur les choix de jeux:
 
     Vernon :
         correction sur la méthode main_du_joueur() pour qu'elle renvoie un nouveau dictionnaire utilisable pour le flask
-        Début de CSS : 
+        Début de CSS : menu, plateau, affichage
         Modifications dans le fichier html pour permettre de revenir au menu
         
+
+## 26/12/2026
+
+    Vernon : 
+        modifications du javascript pour réadapter les instances de classes à utiliser, notamment les noms de cartes.
+        + ajouts de l'affichages ces cartes implémentées dans le dossier ./static/cartes à l'emplacement des boutons
+        Modifications de la méthode fin_pli() afin de conserver les plis passé
+        Mise en place des styles des boutons en css ainsi que la superpositions des cartes de la main du joueur

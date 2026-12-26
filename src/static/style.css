@@ -4,16 +4,93 @@
 
 :root{
   /*la règle root permet d'appliquer à défaut sur la racine de la page html
-  Les variables deviennent alors utilisable partout*/
+  Les variables deviennent alors utilisable partout
+  note : il faudra utiliser 'var()' pour réutiliser ces variables*/
 
   --carte-largeur : 80px;
-  --carte-longueur : 130px;
+  --carte-hauteur : 153px;
   --decalage-pli : 40px;
-  --decalage-main : 40px;
+  --decalage-main : -40px;
 
 }
 
 body {
   margin:0;
   background: #1b5e3a;
+  font-family: Arial, sans-serif;
+}
+
+
+#menu {
+  position : fixed;
+  display:flex;
+  gap:8px;
+  z-index: 100;
+  top: 10px; left: 10px;
+}
+
+#mode_de_jeu {
+  position : fixed;
+  display:flex;
+  flex-direction: column;
+  gap:8px;
+  z-index: 100;
+  top: 10px; left: 10px; bottom: 5px;
+}
+
+#barre_menu{
+  position : fixed;
+  display:flex;
+  flex-direction: column;
+  gap:8px;
+  z-index: 100;
+  top: 10px; left: 10px; bottom : 5px;
+}
+
+#table {
+  position : fixed;
+  top:0; left:0; right:0; bottom: 0;
+  display:flex;
+  align-items:center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#affichage {
+  position: fixed;
+  bottom: 10px;
+  left:0; right:0;
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+
+.btn_carte {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  position: relative;
+  outline: None;
+} .btn_carte + .btn_carte {
+  margin-left: var(--decalage-main);
+} .btn_carte img {
+  width: var(--carte-largeur);
+  height: var(--carte-hauteur);
+}
+
+.btn_deplacement, .btn_flask {
+  padding: 5px 10px;
+  font-size: 18px;
+  color: #c2c2c2;
+  background: #0d3b24;
+  border: 1px solid #f0e6c870;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn_deplacement:hover, .btn_flask:hover {
+  background: #1a7246a4;
 }
