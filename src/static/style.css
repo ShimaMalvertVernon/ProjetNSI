@@ -94,3 +94,8 @@ body {
 .btn_deplacement:hover, .btn_flask:hover {
   background: #1a7246a4;
 }
+
+.btn_flask:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

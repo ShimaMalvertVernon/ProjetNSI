@@ -6,6 +6,7 @@ let affichage = document.getElementById('affichage');
 
 // acces a son paquet de carte quand un nouveau tour est lancé
 document.getElementById('paquet').addEventListener('click', () => { //on récupère l'id auquel on doit ajouter une route flask
+  boutonPaquet.disabled = true; // le bouton ne peut plus être utilisé après le début de la partie
   fetch('/nv_main', {method: 'POST'}) // nv_main est le nom qu'on donne a la route, POST signifie qu'on envoie une demande
   .then(response => response.json()) // on attend la réponse en json (traduction du python que js peut comprendre)
   .then(data => { // quand on a obtenu la réponse, on l'utilise
@@ -29,6 +30,7 @@ document.getElementById('paquet').addEventListener('click', () => { //on récup�
   })
   .catch(error => { // si jamais il y a une erreur dans la communication, on empêche le code de tout faire planter
     console.error('erreur de communication :', error);
+    document.getElementById('paquet').disabled = false;
   });
 });
 
