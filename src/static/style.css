@@ -47,7 +47,7 @@ body {
   top: 10px; left: 10px; bottom : 5px;
 }
 
-#table {
+#plateau {
   position : fixed;
   top:0; left:0; right:0; bottom: 0;
   display:flex;

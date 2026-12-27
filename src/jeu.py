@@ -301,27 +301,28 @@ class Game:
     def carte_au_pli(self, num, identifiant):
         """Permet à un joueur de déposer une carte dans le pli actuel"""
         # vérifie le numéro du joueur
-        if not 1 <= num <= self.nombre_joueurs:
-            raise ValueError('méthode Game.carte_au_pli() - erreur sur le nombre de joueur')
-        i = num - 1
+        if not 0 <= num <= self.nombre_joueurs - 1:
+            return False
+        i = num
         # vérifie s'il s'agit bien du tour du bon joueur
         if i != self.joueur_actif:
-            raise ValueError('méthpde Game.carte_au_pli() - erreur dans le tour du joueur')
+            return False
         #vérifie que le pli n'est pas déjà au complet
         if self.pli.taille() >= self.nombre_joueurs:
-            raise ValueError('méthode Game.carte_au_pli() - pli déjà au complet')
+            return False
 
         carte = None
         for c in self.joueurs[i].main:
             if c.identifiant == identifiant:
                 carte = c
         if carte is None:
-            raise ValueError("erreur dans Game.carte_au_pli() - le joueur doit jouer une carte")
+            return False
         if not self.carte_valide(i, self.couleur(), carte, self.meilleur_carte()):
-            raise ValueError("erreur dans Game.carte_au_pli() - carte invalide à jouer")
+            return False
         self.joueurs[i].jouer(identifiant)
         self.pli.empiler(carte)
         self.joueur_actif = (self.joueur_actif + 1) % self.nombre_joueurs
+        return True
         
         
     def main_du_joueur(self, numero):

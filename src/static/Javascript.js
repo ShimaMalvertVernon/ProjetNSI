@@ -10,7 +10,7 @@ document.getElementById('paquet').addEventListener('click', () => { //on récup�
   .then(response => response.json()) // on attend la réponse en json (traduction du python que js peut comprendre)
   .then(data => { // quand on a obtenu la réponse, on l'utilise
     affichage.innerHTML = ''; // on efface l'ancien contenu du bloc affichage
-    data.donnees.forEach((carte) => { // pour chaque valeur de la liste on donne la fonction suivante
+    data.donnees.forEach((carte) => { // pour chaque valeur du dictionnaire on donne la fonction suivante
       let btn = document.createElement('button'); // on crée un bouton
       btn.type = 'button'; // on donne un type bouton au bouton
       btn.className = 'btn_carte'; // on donne une classe au bouton
@@ -31,29 +31,30 @@ document.getElementById('paquet').addEventListener('click', () => { //on récup�
     console.error('erreur de communication :', error);
   });
 });
-/*
+
 // dynamisme des cartes pour pouvoir les jouer dans les plis
 affichage.addEventListener('click', (event) => {
   let btn = event.target.closest('.btn_carte'); // avec cette syntaxe, on récupère le bouton cliqué car il est attribué au bloc affichage
   if (!btn) return; // un click hors d'un bouton ne lance pas de requête fetch
-  let numCarte = Number(btn.dataset.index); // on récupère le numéro attribué au bouton pour reconnaitre la carte en python
+  let numCarte = Number(btn.dataset.identifiant); // on récupère le numéro attribué au bouton pour reconnaitre la carte en python
 
   fetch('/carte_a_jouer', {  // on renvoie une requête
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ index: indexCarte })
+    headers: { 'Content-Type': 'application/json' }, // annonce au flask que le contenu de la requête est en json, on ne pourrait pas récupérer ce contenu dans le flask sans ça
+    body: JSON.stringify({ identifiant: numCarte }) // on envoie un paramêtre pour les fonctions python
   })
   .then(response => response.json())
   .then(data => {
-    if (!data.coup_valide) return; // si le coup n'est pas valide, on ne fais rien
+    console.log(data)
+    if (!data.valide) return; // si le coup n'est pas valide, on ne fais rien
     let plateau = document.getElementById('plateau')
-    plateau.innerText = btn;
+    plateau.appendChild(btn);
   })
   .catch(error => {
     console.log('erreur de communication :', error);
   });
 });
-*/
+
 function deplacement(bloc_jeu){ // fonction pour naviguer entre les blocs de jeu
   document.querySelectorAll('.bloc_jeu').forEach(bloc => {
     bloc.style.display = 'none';

@@ -97,3 +97,9 @@ Réflexions sur les choix de jeux:
         + ajouts de l'affichages ces cartes implémentées dans le dossier ./static/cartes à l'emplacement des boutons
         Modifications de la méthode fin_pli() afin de conserver les plis passé
         Mise en place des styles des boutons en css ainsi que la superpositions des cartes de la main du joueur
+
+## 27/12/2026
+
+    Noa : 
+        correction de nombreux bugs sur la route flask pour cliquer sur les cartes
+        il est donc maintenant possible de mettre une carte dans le pli mais comme le joueur qui distribue la première donne n'est pas le bot avant le joueur, il faut faire plusieurs fois nouvelle donne pour que ca apparaisse
