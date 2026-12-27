@@ -14,7 +14,7 @@ document.getElementById('paquet').addEventListener('click', () => { //on récup�
       let btn = document.createElement('button'); // on crée un bouton
       btn.type = 'button'; // on donne un type bouton au bouton
       btn.className = 'btn_carte'; // on donne une classe au bouton
-
+      document.getElementById('plateau').innerHTML = '';
       // btn.textContent = carte.nom; // on donne un nom au bouton // déso je la retire pour l'instant
       
       btn.dataset.identifiant = carte.identifiant; // on attribut un entier à chaque bouton pour le récupérer plus facilement
