@@ -289,7 +289,7 @@ class Game:
                 return carte.couleur
         return None
 
-    def meilleur_carte(self):
+    def meilleur_carte(self): 
         meilleur = None
         for carte in self.pli.contenu:
             if carte.couleur == 'atout':
@@ -357,6 +357,78 @@ class Game:
             self.pli_gagne[gagnant].append(self.pli.depiler())
         self.joueur_actif = gagnant
         return gagnant
-            
+
 
 # creer fonction qui permettrait d'enregistrer le pli
+
+class Bot :
+    """création d'un bot avec lequel jouer, possédant deux niveau de difficulté : facile, qui correspond à un tirage aléatoire des cartes de sa main, et difficile qui correspond à un tirage plus réfléchi"""
+    def __init__(self, nom, niveau = 'facile'):
+        self.main = []
+        self.nom = nom
+        self.niveau = niveau
+    def coups_legaux(self, game, index_joueur):
+        couleur_demandee = game.couleur()
+        meilleur = game.meilleur_carte()
+        return [
+            carte
+            for carte in self.main
+            if game.carte_valide(index_joueur, couleur_demandee, carte, meilleur)
+        ]
+
+    def _score_defausse(self, carte):
+        """Plus le score est bas, plus la carte est sacrifiable."""
+        if carte.couleur == "Excuse":
+            return 1000
+        if carte.identifiant in (57, 77):  # Petit (1) et 21 d'atout
+            return 900
+        if carte.couleur == "atout":
+            return 200 + carte.poids
+        return carte.poids
+
+    def choisir_carte(self, game, index_joueur):
+        legales = self.coups_legaux(game, index_joueur)
+        if not legales:
+            raise RuntimeError(f"Aucun coup légal trouvé pour {self.nom}")
+
+        if self.niveau == "aleatoire":
+            return random.choice(legales)
+
+        couleur_demandee = game.couleur()
+        meilleur_actuel = game.meilleur_carte()
+
+        # 1. Ouverture du pli : éviter d'ouvrir avec un Bout ou l'Excuse si possible
+        if couleur_demandee is None:
+            non_bouts = [c for c in legales if not c.bout and c.couleur != "Excuse"]
+            pool = non_bouts if non_bouts else legales
+            # Privilégier une petite carte de couleur, sinon un petit atout
+            couleurs = [c for c in pool if c.couleur != "atout"]
+            if couleurs:
+                return min(couleurs, key=lambda c: c.poids)
+            return min(pool, key=lambda c: c.poids)
+
+        # 2. Coups gagnants potentiels (si un atout est déjà maître, il faut le battre)
+        if meilleur_actuel is None:
+            gagnantes = [
+                c for c in legales
+                if c.couleur == couleur_demandee or c.couleur == "atout"
+            ]
+        else:
+            gagnantes = [
+                c for c in legales
+                if c.couleur == "atout" and c.poids > meilleur_actuel.poids
+            ]
+            if not gagnantes and couleur_demandee != "atout":
+                gagnantes = [
+                    c for c in legales
+                    if c.couleur == couleur_demandee and c.poids > meilleur_actuel.poids
+                ]
+
+        # Si on peut prendre le pli sans gaspiller un Bout inutilement :
+        if gagnantes:
+            sans_bout = [c for c in gagnantes if not c.bout]
+            pool = sans_bout if sans_bout else gagnantes
+            return min(pool, key=lambda c: c.poids)
+
+        # 3. Sinon, on pisse / défausse la carte la moins précieuse
+        return min(legales, key=self._score_defausse)
